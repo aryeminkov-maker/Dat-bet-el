@@ -1181,39 +1181,20 @@ function closeInfo(){document.getElementById('info-overlay').classList.remove('o
 
 function setTemplate(tpl){
   ACTIVE_TPL=tpl;
-  var btns={'personal':'tpl-btn-personal','sympathy':'tpl-btn-sympathy','resident':'tpl-btn-resident'};
-  var fields={'personal':'tpl-personal-fields','sympathy':'tpl-sympathy-fields','resident':'tpl-resident-fields'};
-  var prevs={'personal':'tpl1-preview','sympathy':'tpl2-preview','resident':'tpl3-preview'};
-  /* Hide all previews and fields first */
-  Object.keys(btns).forEach(function(k){
-    var b=document.getElementById(btns[k]);if(b)b.classList.toggle('active',k===tpl);
-    var f=document.getElementById(fields[k]);if(f)f.style.display=k===tpl?'':'none';
-    var p=document.getElementById(prevs[k]);if(p)p.style.display='none';
-  });
-  /* Reset ALL inline font sizes to let CSS take over */
-  ['tpl1-preview','tpl2-preview','tpl3-preview'].forEach(function(pid){
-    var prev=document.getElementById(pid);
-    if(!prev)return;
-    prev.querySelectorAll('*').forEach(function(el){
-      el.style.fontSize='';
-      el.style.whiteSpace='';
+  /* Only tpl1 exists now */
+  var preview=document.getElementById('tpl1-preview');
+  var fields=document.getElementById('tpl-personal-fields');
+  if(preview){
+    preview.querySelectorAll('*').forEach(function(el){
+      el.style.fontSize='';el.style.whiteSpace='';
     });
-  });
-  /* Now show the active preview after a reflow */
-  var activePrev=document.getElementById(prevs[tpl]);
-  if(activePrev){
-    /* Force layout recalc while hidden */
-    void document.body.offsetHeight;
-    activePrev.style.display='flex';
+    preview.style.display='flex';
   }
+  if(fields)fields.style.display='';
   scaleObit();
   update();
   requestAnimationFrame(function(){
-    update();
-    requestAnimationFrame(function(){
-      update();
-      scaleObit();
-    });
+    update();scaleObit();
   });
 }
 
