@@ -51,7 +51,7 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .err-msg{font-size:11px;color:#c0392b;margin-top:3px;display:none}
 .heb-preview{font-size:12px;color:#1a6b3c;margin-top:3px;min-height:15px;font-family:'David','David Libre','Rubik',sans-serif;font-weight:500}
-.preview-panel{background:#c8c5bc;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:20px;overflow:hidden;overflow-x:clip}
+.preview-panel{background:#c8c5bc;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:20px;overflow:hidden;overflow-x:clip;height:100%;box-sizing:border-box}
 .obit-scaler{width:1122px;height:793px;transform-origin:top center;display:block;flex-shrink:0}
 .obit{width:1122px;height:793px;background:#fff;border:20px solid #000;font-family:'David','David Libre','Rubik',sans-serif;color:#000;direction:rtl;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:28px 56px 70px;gap:0}
 .obit::after{}
@@ -1613,21 +1613,16 @@ function scaleObit(){
   var sc=v('obit-scaler');if(!sc)return;
   var panel=document.querySelector('.preview-panel');
   if(!panel)return;
-  /* Available width minus padding */
+  /* Available width and height minus padding (40px sides, 32px top+bottom) */
   var availW=panel.clientWidth-40;
-  /* Scale to fit width, max 0.95 */
-  var fit=Math.min(availW/1122,0.95);
-  /* On desktop the panel has a fixed height: also fit the whole notice vertically so it is never cut off */
-  if(window.innerWidth>900){
-    var zc=panel.querySelector('.zoom-controls');
-    var usedH=(zc?zc.offsetHeight+8:0)+16;
-    var availH=panel.clientHeight-40-usedH;
-    if(availH>100)fit=Math.min(fit,availH/793);
-  }
-  var s=zoomManual?zoomLevel:Math.max(0.15,fit);
+  var availH=panel.clientHeight-32;
+  /* Scale to fit BOTH width and height — take the smaller of the two, max 0.95 */
+  var sW=availW/1122;
+  var sH=(availH>100)?(availH/793):sW;
+  var s=zoomManual?zoomLevel:Math.max(0.15,Math.min(Math.min(sW,sH),0.95));
   if(!zoomManual)zoomLevel=s;
   sc.style.transform='scale('+s+')';
-  /* Compensate height: scaled obit is 793*s px tall, original layout is 793px */
+  /* Compensate height so flex container shrinks to actual rendered size */
   sc.style.marginBottom=Math.round(793*s-793)+'px';
 }
 
