@@ -51,7 +51,7 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .err-msg{font-size:11px;color:#c0392b;margin-top:3px;display:none}
 .heb-preview{font-size:12px;color:#1a6b3c;margin-top:3px;min-height:15px;font-family:'David','David Libre','Rubik',sans-serif;font-weight:500}
-.preview-panel{background:#c8c5bc;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:20px;overflow:hidden;overflow-x:clip;height:100%;box-sizing:border-box}
+.preview-panel{background:#c8c5bc;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:20px;overflow:hidden;overflow-x:clip}
 .obit-scaler{width:1122px;height:793px;transform-origin:top center;display:block;flex-shrink:0}
 .obit{width:1122px;height:793px;background:#fff;border:20px solid #000;font-family:'David','David Libre','Rubik',sans-serif;color:#000;direction:rtl;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:28px 56px 70px;gap:0}
 .obit::after{}
@@ -68,6 +68,29 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
 .obit-opening,.obit-sub,.obit-publisher,.obit-inline-name,.obit-footer-row *{white-space:pre-wrap;word-break:break-word}
 .obit-name,.obit-inline-title,.obit-inline-suffix{white-space:pre}
 .obit-publisher.pub-center{left:0;right:0;text-align:center}
+.obit-publisher.pub-narrow{max-width:46%}
+body.adv-mode .adv-blk{cursor:pointer;outline:1px dashed rgba(10,108,255,.4);outline-offset:2px}
+body.adv-mode .adv-blk:hover{outline:2px solid rgba(10,108,255,.75)}
+body.adv-mode .adv-blk.adv-sel{outline:3px solid #0a6cff}
+body.adv-mode #obit{user-select:none;-webkit-user-select:none}
+body.adv-mode #obit [contenteditable="true"]{user-select:text;-webkit-user-select:text;cursor:text}
+.adv-ghost{opacity:.28}
+#adv-drop{position:fixed;z-index:9996;height:4px;background:#0a6cff;border-radius:2px;pointer-events:none;display:none}
+.adv-dragging{opacity:.85}
+.adv-handle{position:fixed;z-index:9998;width:12px;height:30px;margin:-15px 0 0 -6px;background:#0a6cff;border:2px solid #fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:ew-resize;display:none;touch-action:none}
+body.adv-dragging-body,body.adv-dragging-body *{cursor:grabbing!important}
+#adv-tb{position:fixed;z-index:9998;display:none;flex-wrap:wrap;align-items:center;gap:4px;max-width:min(96vw,540px);padding:6px;background:#1a1a1a;color:#fff;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.35);direction:rtl;font-family:inherit}
+#adv-tb button,#adv-bar button{font-family:inherit;font-size:12px;padding:4px 8px;border:1px solid #666;border-radius:6px;background:#2d2d2d;color:#fff;cursor:pointer;min-width:28px}
+#adv-tb button.on{background:#0a6cff;border-color:#0a6cff}
+#adv-tb button:disabled{opacity:.35;cursor:default}
+.adv-tb-name{font-size:12px;font-weight:700;margin-inline-end:4px;color:#ffd866}
+#adv-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9997;display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:6px 10px;background:#fff;border:2px solid #0a6cff;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:13px;direction:rtl;max-width:96vw;font-family:inherit}
+#adv-bar button{background:#f3f3f3;color:#111;border-color:#aaa}
+#adv-bar button.adv-done{background:#0a6cff;color:#fff;border-color:#0a6cff;font-weight:700}
+.obit-times{font-size:28px;font-weight:700;line-height:1.3;color:#111;position:absolute;bottom:22px;right:56px;max-width:46%;text-align:right;white-space:pre-wrap;word-break:break-word}
+.obit-parent{font-size:40px;font-weight:400;line-height:1.2;color:#111;margin:0 0 4px;max-width:100%;width:100%;white-space:pre-wrap;word-break:break-word}
+.obit-parent-inline{white-space:pre}
+.obit-parent-mid{font-size:.38em;font-weight:400;white-space:pre}
 .obit-publisher{font-size:30px;font-weight:700;color:#111;position:absolute;bottom:22px;left:56px}
 .obit-closing{font-size:38px;font-weight:400;line-height:1.3;color:#111;margin-top:0;white-space:pre-wrap;width:100%;overflow:hidden}
 .field-fontctrl{display:inline-block;unicode-bidi:bidi-override;direction:ltr;margin-inline-start:8px}
@@ -149,6 +172,9 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
 <div class="form-panel">
 
 
+  <div style="margin:8px 0 10px"><button type="button" id="adv-toggle-btn" onclick="advToggleMode()" style="font-family:inherit;font-size:12px;padding:5px 10px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#555;cursor:pointer">✏️ עריכה מתקדמת</button></div>
+  <textarea id="adv-json" style="display:none" aria-hidden="true"></textarea>
+
   <!-- ═══ TEMPLATE 1 FIELDS: personal obituary ═══ -->
   <div id="tpl-personal-fields">
   <div class="sec">שורת פתיחה <span class="field-fontctrl"><button type="button" onclick="lineFontStep('p-opening',-2)" title="הקטן גופן בתצוגה">－</button><button type="button" onclick="lineFontStep('p-opening',2)" title="הגדל גופן בתצוגה">＋</button></span></div>
@@ -180,7 +206,7 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
     </div>
   </div>
   <div class="field">
-    <label>תואר / כינוי <span style="color:var(--muted);font-weight:400">(אופציונלי)</span></label>
+    <label>תואר / כינוי <span style="color:var(--muted);font-weight:400">(אופציונלי)</span> <span class="field-fontctrl"><button type="button" onclick="lineFontStep('p-title',-2)" title="הקטן גופן בתצוגה">－</button><button type="button" onclick="lineFontStep('p-title',2)" title="הגדל גופן בתצוגה">＋</button></span></label>
     <textarea id="obit-title" placeholder="הרב, פרופ׳, הגברת..." rows="1" style="resize:vertical;font-family:inherit;line-height:1.4;min-height:38px"></textarea>
   </div>
   <div class="field">
@@ -189,8 +215,16 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
     <div class="err-msg" id="name-err">שדה חובה</div>
   </div>
   <div class="field">
-    <label>סיומת <span style="color:var(--muted);font-weight:400">(אופציונלי)</span></label>
+    <label>סיומת <span style="color:var(--muted);font-weight:400">(אופציונלי)</span> <span class="field-fontctrl"><button type="button" onclick="lineFontStep('p-suffix',-2)" title="הקטן גופן בתצוגה">－</button><button type="button" onclick="lineFontStep('p-suffix',2)" title="הגדל גופן בתצוגה">＋</button></span></label>
     <textarea id="suffix" placeholder='ע"ה / זצ"ל / ז"ל' rows="1" style="resize:vertical;font-family:inherit;line-height:1.4;min-height:38px"></textarea>
+  </div>
+  <div class="field">
+    <label>בן/בת ושם האב או האם <span style="color:var(--muted);font-weight:400">(אופציונלי)</span> <span class="field-fontctrl"><button type="button" onclick="lineFontStep('p-parent,p-parent-inline',-2)" title="הקטן גופן בתצוגה">－</button><button type="button" onclick="lineFontStep('p-parent,p-parent-inline',2)" title="הגדל גופן בתצוגה">＋</button></span></label>
+    <textarea id="parent-text" placeholder="למשל: יעקב ורחל" rows="1" style="resize:vertical;font-family:inherit;line-height:1.4;min-height:38px"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;align-items:center;font-size:12px">
+      <select id="parent-mode" aria-label="מילת הקישור" onchange="update()" style="width:auto;padding:4px 8px;font-size:12px"><option value="auto">בן/בת לפי המגדר</option><option value="ben">בן</option><option value="bat">בת</option><option value="free">ללא מילת קישור</option></select>
+      <select id="parent-pos" aria-label="מיקום השורה" onchange="update()" style="width:auto;padding:4px 8px;font-size:12px"><option value="below">בשורה מתחת לשם</option><option value="inline">בתוך שורת השם — בגופן קטן</option></select> <select id="parent-split" aria-label="מיקום בתוך השם" onchange="update()" style="width:auto;padding:4px 8px;font-size:12px;display:none"><option value="auto">לפני שם המשפחה</option><option value="1">אחרי המילה הראשונה</option><option value="2">אחרי המילה השנייה</option><option value="3">אחרי המילה השלישית</option></select>
+    </div>
   </div>
 
   <div class="sec">פרטי ההלוויה</div>
@@ -254,13 +288,15 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
   <div class="field">
     <label>זמני ניחום</label>
     <textarea id="shiva-hours" placeholder="ניתן להקליד כאן" rows="2" style="resize:none;font-family:inherit;line-height:1.4"></textarea>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px"><span>מיקום:</span><select id="hours-pos" aria-label="מיקום השורה" onchange="update()" style="width:auto;padding:4px 8px;font-size:12px"><option value="">בגוף המודעה</option><option value="footer">בתחתית מימין</option></select> <span class="field-fontctrl"><button type="button" onclick="lineFontStep('p-times',-2)" title="הקטן גופן בתצוגה">－</button><button type="button" onclick="lineFontStep('p-times',2)" title="הגדל גופן בתצוגה">＋</button></span></div>
   </div>
   <div class="field">
     <label>זמני תפילות</label>
     <textarea id="shiva-prayers" placeholder="ניתן להקליד כאן" rows="2" style="resize:none;font-family:inherit;line-height:1.4"></textarea>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px"><span>מיקום:</span><select id="prayers-pos" aria-label="מיקום השורה" onchange="update()" style="width:auto;padding:4px 8px;font-size:12px"><option value="">בגוף המודעה</option><option value="footer">בתחתית מימין</option></select> <span class="field-fontctrl"><button type="button" onclick="lineFontStep('p-times',-2)" title="הקטן גופן בתצוגה">－</button><button type="button" onclick="lineFontStep('p-times',2)" title="הגדל גופן בתצוגה">＋</button></span></div>
   </div>
 
-  <div class="sec">בשם מי המודעה</div>
+  <div class="sec">בשם מי המודעה <span class="field-fontctrl"><button type="button" onclick="lineFontStep('p-publisher',-2)" title="הקטן גופן בתצוגה">－</button><button type="button" onclick="lineFontStep('p-publisher',2)" title="הגדל גופן בתצוגה">＋</button></span></div>
   <div class="field">
     <select id="publisher-sel" aria-label="בשם מי המודעה" onchange="handlePublisherSel()">
       <option value="">-- בחרו --</option>
@@ -314,15 +350,17 @@ header p{font-size:12px;color:var(--muted);margin-right:auto}
       <div id="tpl1-preview">
                 <div class="obit-opening" id="p-opening">ברוך דיין האמת</div>
                 <div class="obit-sub" id="p-sub">בצער רב וביגון קודר אנו מודיעים על פטירתו של</div>
-        <div class="obit-name-row">
+        <div class="obit-name-row" id="p-namerow">
           <span class="obit-inline-title" id="p-title" style="display:none"></span>
           <span class="obit-name" id="p-name">שם הנפטר/ת</span>
           <span class="obit-inline-suffix" id="p-suffix" style="display:none"></span>
         </div>
+                <div class="obit-parent" id="p-parent" style="display:none"></div>
                 <div class="obit-funeral" id="p-funeral" style="display:none"></div>
                 <div class="obit-shiva-block" id="p-shiva" style="display:none"></div>
                 <div class="obit-closing" id="p-closing" style="display:none"></div>
     <div class="obit-publisher" id="p-publisher" style="display:none"></div>
+    <div class="obit-times" id="p-times" style="display:none"></div>
       </div>
 
       
@@ -977,7 +1015,7 @@ var DRAFT_KEY='obit_form_draft';
 var ALL_TEXT_FIELD_IDS=['opening','custom-opening','sub','name','obit-title','suffix',
  'funeral-date','funeral-time','funeral-loc','funeral-loc-sel',
  'publisher-sel','publisher-text','publisher-align','shiva-phrase-sel','shiva-phrase-text','shiva-addr','shiva-hours','shiva-prayers','closing',
- 'funeral-line-override',
+ 'funeral-line-override','adv-json','hours-pos','prayers-pos','parent-mode','parent-text','parent-pos','parent-split',
  'sym-opening','sym-custom-opening','sym-solidarity-sel','sym-solidarity-text','sym-member-name','sym-relation-sel','sym-relation-text',
  'sym-title','sym-deceased-name','sym-suffix','sym-funeral-date','sym-funeral-time',
  'sym-funeral-loc','sym-funeral-loc-sel','sym-shiva-phrase-sel','sym-shiva-phrase-text','sym-shiva-addr','sym-shiva-hours','sym-shiva-prayers','sym-closing',
@@ -985,7 +1023,7 @@ var ALL_TEXT_FIELD_IDS=['opening','custom-opening','sub','name','obit-title','su
  'res-opening','res-custom-opening','res-title','res-deceased-name','res-suffix','res-mourners-prefix','res-mourners',
  'res-funeral-date','res-funeral-time','res-funeral-loc','res-funeral-loc-sel',
  'res-shiva-phrase-sel','res-shiva-phrase-text','res-shiva-addr','res-shiva-hours','res-shiva-prayers','res-closing',
- 'res-funeral-line-override'
+ 'res-funeral-line-override',
 ];
 /* Canonical list of every persisted checkbox field */
 var ALL_CHECKBOX_FIELD_IDS=['funeral-past','sym-funeral-past','res-funeral-past',
@@ -1066,7 +1104,7 @@ function clearForm(){
   ['opening','custom-opening','sub','name','obit-title','suffix',
    'funeral-date','funeral-time','funeral-loc','funeral-loc-sel','funeral-line-override',
    'shiva-phrase-sel','shiva-phrase-text','shiva-addr','shiva-hours','shiva-prayers',
-   'publisher-sel','publisher-text','closing',
+   'publisher-sel','publisher-text','closing','adv-json','hours-pos','prayers-pos','parent-mode','parent-text','parent-pos',
    'sym-opening','sym-custom-opening','sym-member-name','sym-relation-sel',
    'sym-solidarity-sel','sym-solidarity-text','sym-relation-text',
    'sym-title','sym-deceased-name','sym-suffix',
@@ -1084,7 +1122,8 @@ function clearForm(){
   /* Reset selects to first option */
   ['opening','sym-opening','res-opening',
    'funeral-loc-sel','sym-funeral-loc-sel','res-funeral-loc-sel',
-   'sym-relation-sel','sym-solidarity-sel','publisher-sel','publisher-align','shiva-phrase-sel','sym-shiva-phrase-sel','res-shiva-phrase-sel'
+   'sym-relation-sel','sym-solidarity-sel','publisher-sel','publisher-align','shiva-phrase-sel','sym-shiva-phrase-sel','res-shiva-phrase-sel',
+   'hours-pos','prayers-pos','parent-mode','parent-pos','parent-split',
   ].forEach(function(id){var el=v(id);if(el)el.selectedIndex=0;});
   /* Reset gender radios */
   var gm=document.querySelector('input[name="gender"][value="m"]');if(gm)gm.checked=true;
@@ -1138,12 +1177,15 @@ function distributeSpace(){
 
   var publisher=document.getElementById('p-publisher');
   var publisherH=(publisher&&publisher.textContent.trim())?publisher.offsetHeight+8:0;
+  var timesEl=document.getElementById('p-times');
+  var timesH=(timesEl&&timesEl.style.display!=='none'&&timesEl.textContent.trim())?timesEl.offsetHeight+8:0;
+  if(timesH>publisherH)publisherH=timesH;
 
   var availH=totalH-footerH-publisherH-10;
 
   /* Only count elements that have VISIBLE content */
   var contentEls=Array.from(preview.querySelectorAll(
-    '.obit-opening,.obit-sub,.obit-name-row,.obit-funeral,.obit-shiva-block,.obit-closing'
+    '.obit-opening,.obit-sub,.obit-name-row,.obit-parent,.obit-funeral,.obit-shiva-block,.obit-closing'
   )).filter(function(el){
     return el.offsetHeight>0 && el.textContent.trim()!=='';
   });
@@ -1425,6 +1467,46 @@ function handleLocSel(){
 
 
 
+
+/* ── "בן/בת ושם האב/האם" line ── */
+function parentLineText(pre){
+  var t=v(pre+'parent-text');var txt=t?t.value.trim():'';if(!txt)return '';
+  var m=v(pre+'parent-mode');var mode=m?m.value:'free';
+  var pref='';
+  if(mode==='ben')pref='בן ';
+  else if(mode==='bat')pref='בת ';
+  else if(mode==='auto'){
+    var g=pre===''?document.querySelector('input[name="gender"]:checked'):(pre==='res-'?document.querySelector('input[name="res-gender"]:checked'):null);
+    pref=(g&&g.value==='f')?'בת ':'בן ';
+  }
+  return pref+txt;
+}
+function showParentLine(pre,letter){
+  var line=parentLineText(pre);
+  var posEl=v(pre+'parent-pos');var inline=!!(posEl&&posEl.value==='inline');
+  var spl=v(pre+'parent-split');if(spl)spl.style.display=inline?'inline-block':'none';
+  var below=v(letter+'-parent');
+  var nameEl=v(letter==='p'?'p-name':letter+'-deceased');
+  var old=v(letter+'-parent-inline');if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var placed=false;
+  if(line&&inline&&nameEl){
+    var full=nameEl.textContent.trim();
+    var words=full?full.split(/\s+/):[];
+    if(words.length>=2&&full!=='שם הנפטר/ת'){
+      var sv=spl?spl.value:'auto';
+      var k=sv==='auto'?words.length-1:Math.max(1,Math.min(parseInt(sv,10)||1,words.length-1));
+      nameEl.textContent='';
+      nameEl.appendChild(document.createTextNode(words.slice(0,k).join(' ')));
+      var sp=document.createElement('span');sp.id=letter+'-parent-inline';sp.className='obit-parent-mid';sp.textContent=' '+line+' ';
+      nameEl.appendChild(sp);
+      nameEl.appendChild(document.createTextNode(words.slice(k).join(' ')));
+      placed=true;
+    }
+  }
+  /* inline but the name is a single word: fall back to the line below */
+  if(below){if(line&&!placed){below.style.display='';below.textContent=line;}else{below.style.display='none';below.textContent='';}}
+}
+
 function update(){
   var openV=v('opening').value;
   v('custom-field').style.display=openV==='custom'?'':'none';
@@ -1455,6 +1537,7 @@ function update(){
   v('p-name').textContent=(name&&name.length>0)?name:'שם הנפטר/ת';
   if(ACTIVE_TPL==='personal')setTimeout(fitNameRow,0);
   showI('p-suffix',suffix);
+  showParentLine('','p');
 
   var fl=[];
   var fLineOverride=v('funeral-line-override')?v('funeral-line-override').value.trim():'';
@@ -1474,14 +1557,17 @@ function update(){
   var shivaPhrase=getShivaPhrase();
   if(shivaAddr)sl.push(shivaPhrase+' '+shivaAddr);
   else if(shivaPhrase!=='המשפחה יושבת שבעה')sl.push(shivaPhrase+'...');
-  if(shivaHours)sl.push('זמני ניחום: '+shivaHours);
-  if(shivaPrayers)sl.push('זמני תפילות: '+shivaPrayers);
+  var hoursPos=v('hours-pos')?v('hours-pos').value:'',prayersPos=v('prayers-pos')?v('prayers-pos').value:'';
+  var footTimes=[];
+  if(shivaHours){if(hoursPos==='footer')footTimes.push('זמני ניחום: '+shivaHours);else sl.push('זמני ניחום: '+shivaHours);}
+  if(shivaPrayers){if(prayersPos==='footer')footTimes.push('זמני תפילות: '+shivaPrayers);else sl.push('זמני תפילות: '+shivaPrayers);}
   showLines('p-shiva','obit-shiva-line',sl);
+  show('p-times',footTimes.join('\n'));
 
   var pubSel=v('publisher-sel')?v('publisher-sel').value:'';
   var publisher=pubSel==='custom'?(v('publisher-text')?v('publisher-text').value.trim()||'':pubSel):pubSel;
   show('p-publisher',publisher);
-  var pubEl=v('p-publisher'),pubAl=v('publisher-align');if(pubEl)pubEl.classList.toggle('pub-center',!!(pubAl&&pubAl.value==='center'));
+  var pubEl=v('p-publisher'),pubAl=v('publisher-align');var hasTimes=footTimes.length>0;if(pubEl){pubEl.classList.toggle('pub-center',!!(pubAl&&pubAl.value==='center')&&!hasTimes);pubEl.classList.toggle('pub-narrow',hasTimes);}
   setTimeout(fitClosing,0);
   show('p-closing',closing);
 
@@ -1518,6 +1604,7 @@ function update(){
     showI('rp-title',resTitle);
     v('rp-deceased').textContent=(resName&&resName.length>0)?resName:'שם הנפטר/ת';
     showI('rp-suffix',resSuffix);
+    showParentLine('res-','rp');
 
     var resMournersPrefix=v('res-mourners-prefix')?v('res-mourners-prefix').value.trim():'ומשתתפת באבלה של';
     if(resMourners||resMournersPrefix){
@@ -1560,6 +1647,7 @@ function update(){
   /* Reset gap distribution when user edits */
   var activePrevEl=document.getElementById({'personal':'tpl1-preview','sympathy':'tpl2-preview','resident':'tpl3-preview'}[ACTIVE_TPL]||'tpl1-preview');
   if(activePrevEl)activePrevEl.style.gap='';
+  applyAdvanced();
   applyLineFontOverrides();
   setTimeout(applyLineFontOverrides,30);
   distributeSpace();
@@ -1599,7 +1687,8 @@ function applyLineFontOverrides(){
 
 function resetLineFontOverrides(){
   LINE_FONT_OVR={};
-  ['p-opening','p-sub','p-name','p-funeral','p-shiva','p-closing',
+  ['p-opening','p-sub','p-name','p-title','p-suffix','p-parent','p-parent-inline','p-funeral','p-shiva','p-times','p-publisher','p-closing',
+   'sp-title','sp-suffix','sp-parent','sp-parent-inline','sp-foot-r','sp-foot-c','sp-foot-l','rp-title','rp-suffix','rp-parent','rp-parent-inline','rp-foot-r','rp-foot-c','rp-foot-l',
    'sp-opening','sp-sub-row','sp-member','sp-relation-row','sp-deceased','sp-funeral','sp-shiva','sp-closing',
    'rp-opening','rp-sub','rp-deceased','rp-mourners-row','rp-funeral','rp-shiva','rp-closing'
   ].forEach(function(id){
@@ -1613,16 +1702,21 @@ function scaleObit(){
   var sc=v('obit-scaler');if(!sc)return;
   var panel=document.querySelector('.preview-panel');
   if(!panel)return;
-  /* Available width and height minus padding (40px sides, 32px top+bottom) */
+  /* Available width minus padding */
   var availW=panel.clientWidth-40;
-  var availH=panel.clientHeight-32;
-  /* Scale to fit BOTH width and height — take the smaller of the two, max 0.95 */
-  var sW=availW/1122;
-  var sH=(availH>100)?(availH/793):sW;
-  var s=zoomManual?zoomLevel:Math.max(0.15,Math.min(Math.min(sW,sH),0.95));
+  /* Scale to fit width, max 0.95 */
+  var fit=Math.min(availW/1122,0.95);
+  /* On desktop the panel has a fixed height: also fit the whole notice vertically so it is never cut off */
+  if(window.innerWidth>900){
+    var zc=panel.querySelector('.zoom-controls');
+    var usedH=(zc?zc.offsetHeight+8:0)+16;
+    var availH=panel.clientHeight-40-usedH;
+    if(availH>100)fit=Math.min(fit,availH/793);
+  }
+  var s=zoomManual?zoomLevel:Math.max(0.15,fit);
   if(!zoomManual)zoomLevel=s;
   sc.style.transform='scale('+s+')';
-  /* Compensate height so flex container shrinks to actual rendered size */
+  /* Compensate height: scaled obit is 793*s px tall, original layout is 793px */
   sc.style.marginBottom=Math.round(793*s-793)+'px';
 }
 
@@ -1728,9 +1822,11 @@ function fitNameRow(){
   if(row.scrollWidth===0)return;
   /* reset to base sizes first */
   var baseName=120, baseSide=36, minName=44, minSide=16;
+  var parEl=row.querySelector('.obit-parent-inline');
   nameEl.style.fontSize=baseName+'px';
   if(titleEl)titleEl.style.fontSize=baseSide+'px';
   if(suffixEl)suffixEl.style.fontSize=baseSide+'px';
+  if(parEl)parEl.style.fontSize=baseSide+'px';
 
   var maxWidth=1122-104; /* obit width minus left+right padding (52px each) */
   var attempts=0;
@@ -1746,6 +1842,7 @@ function fitNameRow(){
       curSide=Math.max(minSide,curSide-1);
       if(titleEl)titleEl.style.fontSize=curSide+'px';
       if(suffixEl)suffixEl.style.fontSize=curSide+'px';
+      if(parEl)parEl.style.fontSize=curSide+'px';
     }
     attempts++;
   }
@@ -1772,6 +1869,7 @@ function validate(){
   v('name-err').style.display='none';return true;}
 
 function capture(cb){
+  advExit();
   var obit=v('obit');
   var scaler=v('obit-scaler');
   if(!obit||!scaler)return;
@@ -1821,6 +1919,7 @@ function capture(cb){
 }
 
 function exportPNG(){
+  advExit();
   var btn=v('btn-png');
   if(btn){btn.textContent='⏳ מייצר...';btn.disabled=true;}
   capture(function(canvas){
@@ -1856,6 +1955,7 @@ function exportPNG(){
 }
 
 function exportPDF(){
+  advExit();
   if(!validate())return;
   saveCurrentNotice();
   var btn=v('btn-pdf');
@@ -2001,8 +2101,353 @@ function submitContact(){
   window.location.href='mailto:m.dat@bet-el.muni.il?subject='+subj+'&body='+encodeURIComponent(body);
 }
 
+/* ══ ADVANCED EDITING: modular blocks ══ */
+var ADV_BLOCKS={
+  personal:{container:'tpl1-preview',flow:['p-opening','p-sub','p-namerow','p-parent','p-funeral','p-shiva','p-closing'],fixed:['p-times','p-publisher']}
+};
+var ADV_LABELS={
+  'p-opening':'שורת פתיחה','p-sub':'שורה שנייה (מודיעים על פטירת)','p-namerow':'שם הנפטר/ת','p-parent':'בן/בת ושם האב/האם','p-funeral':'הלוויה','p-shiva':'שבעה','p-closing':'הערות','p-times':'תחתית ימין — ניחום/תפילות','p-publisher':'תחתית שמאל — חתימה',
+  'sp-opening':'שורת פתיחה','sp-sub-row':'משתתפים באבלו של + שם','sp-relation-row':'בפטירת + קרבה','sp-namerow':'שם הנפטר/ת','sp-parent':'בן/בת ושם האב/האם','sp-funeral':'הלוויה','sp-shiva':'שבעה','sp-closing':'שורת סיום','sp-footer':'שורת תחתית',
+  'rp-opening':'שורת פתיחה','rp-sub':'משפחת בית אל אבלה','rp-namerow':'שם הנפטר/ת','rp-parent':'בן/בת ושם האב/האם','rp-mourners-row':'ומשתתפת באבלה של','rp-funeral':'הלוויה','rp-shiva':'שבעה','rp-closing':'שורת סיום','rp-footer':'שורת תחתית'
+};
+var ADV_FONT_IDS={'p-namerow':'p-name','sp-namerow':'sp-deceased','rp-namerow':'rp-deceased','sp-sub-row':'sp-sub-row,sp-member','sp-footer':'sp-foot-r,sp-foot-c,sp-foot-l','rp-footer':'rp-foot-r,rp-foot-c,rp-foot-l'};
+var ADV_NO_TEXT={'p-namerow':1,'sp-namerow':1,'rp-namerow':1,'sp-footer':1,'rp-footer':1};
+var ADV_NO_ALIGN={'p-times':1,'p-publisher':1,'sp-footer':1,'rp-footer':1};
+function advAll(){try{var o=JSON.parse((v('adv-json')&&v('adv-json').value)||'{}');return(o&&typeof o==='object')?o:{};}catch(e){return {};}}
+function advCfg(){return advAll()[ACTIVE_TPL]||{};}
+function advHasEdits(c){c=c||advCfg();return !!(c.order||(c.hid&&Object.keys(c.hid).length)||(c.al&&Object.keys(c.al).length)||(c.bd&&Object.keys(c.bd).length)||(c.tx&&Object.keys(c.tx).length)||(c.pos&&Object.keys(c.pos).length)||(c.w&&Object.keys(c.w).length)||(c.custom&&c.custom.length));}
+function advSave(cfg){
+  var a=advAll();
+  ['hid','al','bd','tx','pos','w'].forEach(function(k){if(cfg[k]&&!Object.keys(cfg[k]).length)delete cfg[k];});
+  if(cfg.custom&&!cfg.custom.length)delete cfg.custom;
+  if(advHasEdits(cfg))a[ACTIVE_TPL]=cfg;else delete a[ACTIVE_TPL];
+  var t=v('adv-json');if(t)t.value=Object.keys(a).length?JSON.stringify(a):'';
+  update();
+}
+function advIds(cfg){
+  var T=ADV_BLOCKS[ACTIVE_TPL];if(!T)return [];
+  var customIds=(cfg.custom||[]).map(function(c){return c.id;});
+  var base=T.flow.concat(customIds);
+  var order=(cfg.order||[]).filter(function(id){return base.indexOf(id)>=0;});
+  base.forEach(function(id){if(order.indexOf(id)<0)order.push(id);});
+  return order;
+}
+function applyAdvanced(){
+  var T=ADV_BLOCKS[ACTIVE_TPL];if(!T)return;
+  var cont=document.getElementById(T.container);if(!cont)return;
+  var cfg=advCfg();
+  var customs=cfg.custom||[];
+  Array.prototype.slice.call(cont.querySelectorAll('.adv-custom')).forEach(function(e){
+    if(!customs.some(function(c){return c.id===e.id;}))e.parentNode.removeChild(e);
+  });
+  var ref=Array.prototype.slice.call(cont.children).filter(function(ch){return T.fixed.indexOf(ch.id)>=0;})[0]||null;
+  customs.forEach(function(c){
+    var e=document.getElementById(c.id);
+    if(!e){e=document.createElement('div');e.id=c.id;e.className='obit-sub adv-custom';e.style.fontWeight='400';cont.insertBefore(e,ref);}
+    e.textContent=c.text||'';
+  });
+  /* order */
+  advIds(cfg).forEach(function(id){var e=document.getElementById(id);if(e)cont.insertBefore(e,ref);});
+  /* per block */
+  T.flow.concat(T.fixed,customs.map(function(c){return c.id;})).forEach(function(id){
+    var e=document.getElementById(id);if(!e)return;
+    var isCustom=e.classList.contains('adv-custom');
+    if(e.dataset.fw0===undefined)e.dataset.fw0=e.style.fontWeight||'';
+    var tx=cfg.tx&&cfg.tx[id];
+    if(tx&&!ADV_NO_TEXT[id]){e.textContent=tx;e.style.display='';}
+    if(isCustom&&!(e.textContent||'').trim())e.style.display='none';
+    else if(isCustom&&!(cfg.hid&&cfg.hid[id]))e.style.display='';
+    if(cfg.hid&&cfg.hid[id])e.style.display='none';
+    var al=cfg.al&&cfg.al[id];
+    if(!ADV_NO_ALIGN[id]){
+      if(/namerow$/.test(id))e.style.justifyContent=al==='right'?'flex-start':(al==='left'?'flex-end':(al==='center'?'center':''));
+      else{e.style.textAlign=al||'';e.style.alignSelf=al?'stretch':'';}
+    }
+    var bd=cfg.bd&&cfg.bd[id];
+    e.style.fontWeight=bd==='b'?'900':(bd==='n'?'400':e.dataset.fw0);
+    var ps=cfg.pos&&cfg.pos[id],ww=cfg.w&&cfg.w[id];
+    e.style.transform=ps&&(ps.x||ps.y)?'translate('+ps.x+'px,'+ps.y+'px)':'';
+    if(ww){e.style.width=ww+'px';e.style.alignSelf='center';e.dataset.advw='1';}
+    else if(e.dataset.advw){e.style.width='';delete e.dataset.advw;}
+  });
+  advDecorate();
+}
+var ADV_MODE=false,ADV_SEL=null,ADV_EDIT_EL=null;
+function advCloneCfg(){var c=JSON.parse(JSON.stringify(advCfg()));c.hid=c.hid||{};c.al=c.al||{};c.bd=c.bd||{};c.tx=c.tx||{};c.pos=c.pos||{};c.w=c.w||{};return c;}
+function advAllIds(){var T=ADV_BLOCKS[ACTIVE_TPL];if(!T)return [];return advIds(advCfg()).concat(T.fixed);}
+function advBlockOf(node){
+  var T=ADV_BLOCKS[ACTIVE_TPL];var cont=T&&document.getElementById(T.container);if(!cont)return null;
+  var ids=advAllIds();
+  while(node&&node!==cont){if(node.id&&ids.indexOf(node.id)>=0)return node.id;node=node.parentNode;}
+  return null;
+}
+function advUpdateBtn(){var b=v('adv-toggle-btn');if(b)b.textContent=ADV_MODE?'✓ סיום עריכה מתקדמת':'✏️ עריכה מתקדמת'+(advHasEdits()?' •':'');}
+/* in-preview editing mode */
+function advToggleMode(){
+  if(ADV_MODE){advCommitEdit();ADV_MODE=false;ADV_SEL=null;update();return;}
+  ADV_MODE=true;ADV_SEL=null;update();
+  if(window.innerWidth<=900){var pp=document.querySelector('.preview-panel');if(pp&&pp.scrollIntoView)pp.scrollIntoView({block:'start'});}
+}
+function advExit(){if(ADV_MODE)advToggleMode();}
+function advDecorate(){
+  document.body.classList.toggle('adv-mode',ADV_MODE);
+  ['tpl1-preview','tpl2-preview','tpl3-preview'].forEach(function(c){
+    var cont=document.getElementById(c);if(!cont)return;
+    Array.prototype.slice.call(cont.querySelectorAll('.adv-blk,.adv-sel,.adv-ghost')).forEach(function(e){e.classList.remove('adv-blk','adv-sel','adv-ghost');});
+  });
+  advUpdateBtn();
+  var T=ADV_BLOCKS[ACTIVE_TPL];
+  if(ADV_MODE&&T){
+    var cfg=advCfg();
+    advAllIds().forEach(function(id){
+      var e=v(id);if(!e)return;
+      var hid=cfg.hid&&cfg.hid[id];
+      if(hid&&(e.textContent||'').trim()){e.style.display='';e.classList.add('adv-ghost');}
+      if(e.style.display==='none')return;
+      e.classList.add('adv-blk');
+      if(id===ADV_SEL)e.classList.add('adv-sel');
+    });
+  }
+  advBar();advToolbar();
+}
+function advBar(){
+  var b=v('adv-bar');
+  if(!ADV_MODE){if(b)b.style.display='none';return;}
+  if(!b){b=document.createElement('div');b.id='adv-bar';b.dir='rtl';document.body.appendChild(b);}
+  b.style.display='flex';
+  b.innerHTML='<span>✏️ עריכה מתקדמת — לחץ על שורה, גרור להזזה חופשית, ידיות בצדדים לשינוי רוחב</span><button type="button" data-act="addend">＋ שורה חדשה</button><button type="button" data-act="reset">↺ איפוס</button><button type="button" data-act="exit" class="adv-done">סיום ✓</button>';
+}
+function advToolbar(){
+  var tb=v('adv-tb');
+  var e=(ADV_MODE&&ADV_SEL)?v(ADV_SEL):null;
+  if(!e||!e.getClientRects().length){if(tb)tb.style.display='none';advPlaceHandles(null);return;}
+  if(!tb){tb=document.createElement('div');tb.id='adv-tb';tb.dir='rtl';document.body.appendChild(tb);}
+  var T=ADV_BLOCKS[ACTIVE_TPL],cfg=advCfg(),id=ADV_SEL;
+  var isFixed=T.fixed.indexOf(id)>=0,isC=e.classList.contains('adv-custom');
+  var order=advIds(cfg),idx=order.indexOf(id);
+  var hid=cfg.hid&&cfg.hid[id],al=(cfg.al&&cfg.al[id])||'',bd=(cfg.bd&&cfg.bd[id])||'',tx=cfg.tx&&cfg.tx[id];
+  function B(act,label,o){o=o||{};return '<button type="button" data-act="'+act+'"'+(o.arg!==undefined?' data-arg="'+o.arg+'"':'')+(o.on?' class="on"':'')+(o.dis?' disabled':'')+(o.title?' title="'+o.title+'"':'')+'>'+label+'</button>';}
+  var h='<span class="adv-tb-name">'+(isC?'שורה חופשית':(ADV_LABELS[id]||id))+'</span>';
+  if(!isFixed)h+=B('up','▲',{dis:idx<=0,title:'הזז למעלה'})+B('down','▼',{dis:idx>=order.length-1,title:'הזז למטה'});
+  h+=B('font','א−',{arg:-2,title:'הקטן'})+B('font','א+',{arg:2,title:'הגדל'});
+  if(!ADV_NO_ALIGN[id])h+=B('al:right','ימין',{on:al==='right'})+B('al:center','מרכז',{on:al==='center'})+B('al:left','שמאל',{on:al==='left'});
+  h+=B('bold','<b>B</b>',{on:bd==='b',title:'הדגשה'});
+  if(!ADV_NO_TEXT[id])h+=B('edit',ADV_EDIT_EL?'✓ סיום טקסט':'✎ טקסט',{on:!!ADV_EDIT_EL});
+  if(tx)h+=B('auto','↺ אוטומטי',{title:'חזרה לנוסח האוטומטי'});
+  if(!isFixed)h+=B('addafter','＋ שורה',{title:'הוסף שורה חופשית מתחת'});
+  if((cfg.pos&&cfg.pos[id])||(cfg.w&&cfg.w[id]))h+=B('geo0','⤢ איפוס מיקום',{title:'החזר למיקום וגודל ברירת מחדל'});
+  h+=B('hide',hid?'👁 הצג':'🚫 הסתר');
+  if(isC)h+=B('del','🗑',{title:'מחק שורה'});
+  h+=B('desel','✕',{title:'בטל בחירה'});
+  tb.innerHTML=h;tb.style.display='flex';advPlace();
+}
+function advPlace(){
+  var tb=v('adv-tb');if(!tb||tb.style.display==='none')return;
+  var e=ADV_SEL?v(ADV_SEL):null;if(!e)return;
+  var r=e.getBoundingClientRect();var th=tb.offsetHeight,tw=tb.offsetWidth;
+  var top=r.top-th-8;
+  if(top<56)top=r.bottom+8;
+  top=Math.max(56,Math.min(top,window.innerHeight-th-64));
+  var left=Math.max(8,Math.min(window.innerWidth-tw-8,r.left+r.width/2-tw/2));
+  tb.style.top=top+'px';tb.style.left=left+'px';
+  advPlaceHandles(r);
+}
+function advPlaceHandles(r){
+  var H=advHandles();
+  var show=ADV_MODE&&ADV_SEL&&!ADV_NO_RESIZE[ADV_SEL]&&r;
+  ['l','r'].forEach(function(sd){var h=H[sd];if(!show){h.style.display='none';return;}h.style.display='block';h.style.left=(sd==='l'?r.left:r.right)+'px';h.style.top=(r.top+r.height/2)+'px';});
+}
+window.addEventListener('scroll',advPlace,true);
+window.addEventListener('resize',function(){setTimeout(advPlace,150);});
+function advSelect(id){advCommitEdit();ADV_SEL=id;advDecorate();setTimeout(advPlace,120);}
+function advStartEdit(id,selAll){
+  advCommitEdit();
+  var e=v(id);if(!e||ADV_NO_TEXT[id])return;
+  ADV_EDIT_EL=e;e.dataset.orig0=e.innerText;e.dataset.ws0=e.style.whiteSpace||'';
+  e.style.whiteSpace='pre-wrap';e.contentEditable='true';e.focus();
+  var r=document.createRange();r.selectNodeContents(e);if(!selAll)r.collapse(false);
+  var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+  e.addEventListener('blur',advCommitEdit,{once:true});
+  advToolbar();
+}
+function advCommitEdit(){
+  var e=ADV_EDIT_EL;if(!e)return;ADV_EDIT_EL=null;
+  e.removeAttribute('contenteditable');e.style.whiteSpace=e.dataset.ws0||'';
+  var val=(e.innerText||'').replace(/\u00a0/g,' ').replace(/\s+$/,'');
+  var id=e.id,cfg=advCloneCfg();
+  var cu=(cfg.custom||[]).filter(function(c){return c.id===id;})[0];
+  if(cu){if(val===cu.text){advDecorate();return;}cu.text=val;}
+  else{
+    var orig=(e.dataset.orig0||'').replace(/\s+$/,'');
+    if(val===orig&&cfg.tx[id]===undefined){advDecorate();return;}
+    if(val.trim())cfg.tx[id]=val;else delete cfg.tx[id];
+  }
+  advSave(cfg);
+}
+function advDo(act,arg){
+  var was=!!ADV_EDIT_EL;
+  advCommitEdit();
+  var id=ADV_SEL;
+  if(act==='exit')return advToggleMode();
+  if(act==='reset'){if(confirm('לאפס את כל העריכה המתקדמת בתבנית זו?')){ADV_SEL=null;advAct(null,'reset');}return;}
+  if(act==='addend')return advAct(null,'add');
+  if(act==='desel'){ADV_SEL=null;return advDecorate();}
+  if(!id)return;
+  if(act==='font'){lineFontStep(ADV_FONT_IDS[id]||id,+arg);setTimeout(advPlace,150);return;}
+  if(act==='edit'){if(!was)advStartEdit(id,false);return;}
+  advAct(id,act==='addafter'?'add':act);
+}
+function advAct(id,act){
+  var cfg=advCloneCfg();
+  if(act==='add'){
+    cfg.custom=cfg.custom||[];
+    var n=1;while(cfg.custom.some(function(c){return c.id==='adv-c'+n;})||document.getElementById('adv-c'+n))n++;
+    var nid='adv-c'+n;cfg.custom.push({id:nid,text:'טקסט חדש'});
+    var ord=advIds(cfg).filter(function(x){return x!==nid;});
+    var pos=id?ord.indexOf(id):-1;
+    if(pos>=0)ord.splice(pos+1,0,nid);else ord.push(nid);
+    cfg.order=ord;ADV_SEL=nid;
+    advSave(cfg);
+    setTimeout(function(){advStartEdit(nid,true);},40);
+    return;
+  }
+  if(act==='reset'){return advSave({});}
+  var order=advIds(cfg);
+  if(act==='hide'){if(cfg.hid[id])delete cfg.hid[id];else cfg.hid[id]=1;}
+  else if(act==='up'||act==='down'){
+    var i=order.indexOf(id),j=act==='up'?i-1:i+1;
+    if(i>=0&&j>=0&&j<order.length){var t=order[i];order[i]=order[j];order[j]=t;cfg.order=order;}
+  }
+  else if(act.indexOf('al:')===0){var a=act.slice(3);if(cfg.al[id]===a)delete cfg.al[id];else cfg.al[id]=a;}
+  else if(act==='bold'){var b=cfg.bd[id];if(!b)cfg.bd[id]='b';else if(b==='b')cfg.bd[id]='n';else delete cfg.bd[id];}
+  else if(act==='auto'){delete cfg.tx[id];}
+  else if(act==='geo0'){delete cfg.pos[id];delete cfg.w[id];}
+  else if(act==='del'){cfg.custom=(cfg.custom||[]).filter(function(c){return c.id!==id;});cfg.order=(cfg.order||[]).filter(function(x){return x!==id;});delete LINE_FONT_OVR[id];ADV_SEL=null;
+    var de=document.getElementById(id);if(de&&de.parentNode)de.parentNode.removeChild(de);}
+  advSave(cfg);
+  setTimeout(advPlace,160);
+}
+/* free drag (move anywhere) and edge handles (resize width) */
+var ADV_DRAG=null,ADV_DRAGGED=false,ADV_RS=null;
+var ADV_NO_RESIZE={'sp-footer':1,'rp-footer':1};
+function advScale(){var T=ADV_BLOCKS[ACTIVE_TPL];var c=T&&v(T.container);return(c&&c.offsetWidth)?(c.getBoundingClientRect().width/c.offsetWidth)||1:1;}
+function advGeo(id){var c=advCfg();var p=c.pos&&c.pos[id];return {x:(p&&p.x)||0,y:(p&&p.y)||0};}
+function advSetTf(e,x,y){e.style.transform=(x||y)?'translate('+x+'px,'+y+'px)':'';}
+function advSetPos(cfg,id,x,y){if(x||y)cfg.pos[id]={x:x,y:y};else delete cfg.pos[id];}
+function advHandles(){
+  var out={};
+  ['l','r'].forEach(function(sd){
+    var h=v('adv-h-'+sd);
+    if(!h){h=document.createElement('div');h.id='adv-h-'+sd;h.className='adv-handle';h.setAttribute('data-side',sd);h.title='גרור לשינוי רוחב השורה';document.body.appendChild(h);}
+    out[sd]=h;
+  });
+  return out;
+}
+document.addEventListener('mousedown',function(e){
+  if(!ADV_MODE||e.button!==0)return;
+  var h=e.target.closest&&e.target.closest('.adv-handle');
+  if(h&&ADV_SEL){
+    var el=v(ADV_SEL);if(!el)return;
+    e.preventDefault();advCommitEdit();
+    var r=el.getBoundingClientRect(),s=advScale();
+    ADV_RS={id:ADV_SEL,side:h.getAttribute('data-side'),x0:e.clientX,w0:r.width/s,L0:r.left,R0:r.right,s:s,g:advGeo(ADV_SEL),nw:null,nx:null};
+    return;
+  }
+  var T=ADV_BLOCKS[ACTIVE_TPL];var cont=T&&document.getElementById(T.container);
+  if(!cont||!cont.contains(e.target))return;
+  if(ADV_EDIT_EL&&ADV_EDIT_EL.contains(e.target))return;
+  var id=advBlockOf(e.target);if(!id)return;
+  ADV_DRAG={id:id,x:e.clientX,y:e.clientY,on:false,s:advScale(),g:advGeo(id),nx:null,ny:null};
+},true);
+document.addEventListener('mousemove',function(e){
+  var rs=ADV_RS;
+  if(rs){
+    var el=v(rs.id);if(!el)return;
+    var dx=(e.clientX-rs.x0)/rs.s;
+    var nw=Math.max(60,Math.round(rs.side==='r'?rs.w0+dx:rs.w0-dx));
+    el.style.width=nw+'px';el.style.alignSelf='center';
+    advSetTf(el,rs.g.x,rs.g.y);
+    var r=el.getBoundingClientRect();
+    var delta=rs.side==='r'?(rs.L0-r.left):(rs.R0-r.right);
+    var nx=Math.round(rs.g.x+delta/rs.s);advSetTf(el,nx,rs.g.y);
+    rs.nw=nw;rs.nx=nx;advPlace();return;
+  }
+  var d=ADV_DRAG;if(!d)return;
+  if(!d.on){
+    if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)<6)return;
+    d.on=true;advCommitEdit();
+    if(ADV_SEL!==d.id){ADV_SEL=d.id;advDecorate();}
+    var el0=v(d.id);if(el0)el0.classList.add('adv-dragging');
+    document.body.classList.add('adv-dragging-body');
+  }
+  var el2=v(d.id);if(!el2)return;
+  d.nx=Math.round(d.g.x+(e.clientX-d.x)/d.s);d.ny=Math.round(d.g.y+(e.clientY-d.y)/d.s);
+  advSetTf(el2,d.nx,d.ny);advPlace();
+});
+document.addEventListener('mouseup',function(){
+  var rs=ADV_RS;ADV_RS=null;
+  if(rs&&rs.nw!==null){
+    var c1=advCloneCfg();c1.w[rs.id]=rs.nw;advSetPos(c1,rs.id,rs.nx,rs.g.y);
+    ADV_SEL=rs.id;advSave(c1);setTimeout(advPlace,160);return;
+  }
+  var d=ADV_DRAG;ADV_DRAG=null;
+  document.body.classList.remove('adv-dragging-body');
+  if(!d)return;
+  var el=v(d.id);if(el)el.classList.remove('adv-dragging');
+  if(!d.on)return;
+  ADV_DRAGGED=true;setTimeout(function(){ADV_DRAGGED=false;},0);
+  var c2=advCloneCfg();advSetPos(c2,d.id,d.nx,d.ny);
+  ADV_SEL=d.id;advSave(c2);setTimeout(advPlace,160);
+});
+document.addEventListener('keydown',function(e){
+  if(!ADV_MODE||!ADV_SEL||ADV_EDIT_EL)return;
+  var k=e.key;if(k.indexOf('Arrow')!==0)return;
+  var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  e.preventDefault();
+  var st=e.shiftKey?10:1,g=advGeo(ADV_SEL);
+  var dx=k==='ArrowLeft'?-st:(k==='ArrowRight'?st:0),dy=k==='ArrowUp'?-st:(k==='ArrowDown'?st:0);
+  var c=advCloneCfg();advSetPos(c,ADV_SEL,g.x+dx,g.y+dy);advSave(c);setTimeout(advPlace,160);
+});
+/* clicks inside the preview select a block; toolbar buttons act on it */
+document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('#adv-tb,#adv-bar'))e.preventDefault();});
+document.addEventListener('click',function(e){
+  if(!ADV_MODE)return;
+  if(ADV_DRAGGED){e.preventDefault();e.stopPropagation();return;}
+  var btn=e.target.closest&&e.target.closest('#adv-tb [data-act],#adv-bar [data-act]');
+  if(btn){e.preventDefault();advDo(btn.getAttribute('data-act'),btn.getAttribute('data-arg'));return;}
+  var T=ADV_BLOCKS[ACTIVE_TPL];var cont=T&&document.getElementById(T.container);
+  if(!cont||!cont.contains(e.target))return;
+  if(ADV_EDIT_EL&&ADV_EDIT_EL.contains(e.target))return;
+  e.preventDefault();e.stopPropagation();
+  var id=advBlockOf(e.target);
+  if(id)advSelect(id);else{advCommitEdit();ADV_SEL=null;advDecorate();}
+},true);
+document.addEventListener('keydown',function(e){
+  if(!ADV_MODE||e.key!=='Escape')return;
+  if(ADV_EDIT_EL)advCommitEdit();else if(ADV_SEL){ADV_SEL=null;advDecorate();}
+});
+function buildNoticeTextFromDom(){
+  var T=ADV_BLOCKS[ACTIVE_TPL];var cont=T&&document.getElementById(T.container);if(!cont)return '';
+  var shown=function(e){return e&&e.style.display!=='none'&&!e.classList.contains('adv-ghost');};
+  var sections=[];
+  Array.prototype.slice.call(cont.children).forEach(function(ch){
+    if(!shown(ch))return;
+    var t='';
+    if(/namerow$/.test(ch.id)){
+      t=Array.prototype.slice.call(ch.children).filter(shown).map(function(x){return x.textContent.trim();}).filter(Boolean).join(' ');
+    }else if(T.fixed.indexOf(ch.id)>=0&&/footer$/.test(ch.id)){
+      t=Array.prototype.slice.call(ch.children).filter(shown).map(function(x){return x.textContent.trim();}).filter(Boolean).join('\n');
+    }else{t=(ch.innerText||ch.textContent||'').trim();}
+    if(!t)return;
+    if((/namerow$/.test(ch.id)||/-parent$/.test(ch.id))&&sections.length)sections[sections.length-1]+='\n'+t;
+    else sections.push(t);
+  });
+  return sections.join('\n\n');
+}
+
 // ── SHARE NOTICE AS TEXT ──
 function buildNoticeText(){
+  if(advHasEdits())return buildNoticeTextFromDom();
   var sections=[];
   function textOf(id){
     var el=document.getElementById(id);
@@ -2029,24 +2474,25 @@ function buildNoticeText(){
 
   if(ACTIVE_TPL==='personal'){
     pushSection([textOf('p-opening')]);
-    pushSection([textOf('p-sub'),combinedOf(['p-title','p-name','p-suffix'])]);
+    pushSection([textOf('p-sub'),combinedOf(['p-title','p-name','p-suffix']),textOf('p-parent')]);
     pushSection(multilineOf('p-funeral','obit-funeral-line'));
     pushSection(multilineOf('p-shiva','obit-shiva-line'));
     pushSection([textOf('p-closing')]);
+    pushSection([textOf('p-times'),textOf('p-publisher')]);
   } else if(ACTIVE_TPL==='sympathy'){
     pushSection([textOf('sp-opening')]);
-    pushSection([combinedOf(['sp-solidarity-phrase','sp-member']),textOf('sp-relation-row'),combinedOf(['sp-title','sp-deceased','sp-suffix'])]);
+    pushSection([combinedOf(['sp-solidarity-phrase','sp-member']),textOf('sp-relation-row'),combinedOf(['sp-title','sp-deceased','sp-suffix']),textOf('sp-parent')]);
     pushSection(multilineOf('sp-funeral','obit-funeral-line'));
     pushSection(multilineOf('sp-shiva','obit-shiva-line'));
     pushSection([textOf('sp-closing')]);
     pushSection(['תושבי בית אל','תנצב"ה','מועצה מקומית בית אל']);
   } else if(ACTIVE_TPL==='resident'){
     pushSection([textOf('rp-opening')]);
-    pushSection([textOf('rp-sub'),combinedOf(['rp-title','rp-deceased','rp-suffix']),textOf('rp-mourners-row')]);
+    pushSection([textOf('rp-sub'),combinedOf(['rp-title','rp-deceased','rp-suffix']),textOf('rp-parent'),textOf('rp-mourners-row')]);
     pushSection(multilineOf('rp-funeral','obit-funeral-line'));
     pushSection(multilineOf('rp-shiva','obit-shiva-line'));
     pushSection([textOf('rp-closing')]);
-    pushSection(['תושבי בית אל','תנצב"ה','מועצה מקומית בית אל']);
+    pushSection([textOf('rp-foot-r'),textOf('rp-foot-c'),textOf('rp-foot-l')]);
   }
   return sections.join('\n\n');
 }
